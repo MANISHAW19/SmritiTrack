@@ -5,7 +5,7 @@ from datetime import datetime
 import os
 
 # Place DB file next to this script
-DB_PATH = os.path.join(os.path.dirname(__file__), "smrititrack.db")
+DB_PATH = os.path.join(os.path.dirname(__file__), "smrtitrack.db")
 
 def get_conn():
     conn = sqlite3.connect(DB_PATH, timeout=30)
