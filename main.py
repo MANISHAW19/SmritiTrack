@@ -1,7 +1,7 @@
 # main.py
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Literal, Optional, List
 import db  # our DB helper created earlier
 
 
@@ -32,7 +32,7 @@ def create_habit(h: HabitIn):
     return created
 
 @app.get("/habits", response_model=List[HabitOut])
-def get_habits(sort: str = Query("newest", regex="^(?i)(newest|oldest)$")):
+def get_habits( sort: Literal["newest","oldest"]="newest"):
     
     """
     Return habits ordered by created_at.
@@ -51,4 +51,9 @@ def get_habit(habit_id: int):
     return record
 
 
-
+@app.post("/habits/{habit_id}/tick", response_model = HabitOut)
+def tick_habit(habit_id:int):
+    updated= db.log_completion(habit_id)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Habit not found ")
+    return updated
